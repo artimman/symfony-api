@@ -1,0 +1,7 @@
+# Plik wyłączony - korzystamy z własnego kontrolera refresh token: class RefreshTokenController {}
+# config/routes/gesdinet_jwt_refresh_token.yaml
+# gesdinet_jwt_refresh_token:
+    # path: /api/token/refresh
+    # controller: Gesdinet\JWTRefreshTokenBundle\Controller\RefreshTokenController::refresh
+    # controller: gesdinet.jwtrefreshtoken.controller
+    # methods: [POST]

@@ -1,0 +1,8 @@
+body {
+    background-color: rgba(63, 199, 197, 1); /* #3FC7C5 */
+    background-image: linear-gradient(90deg, rgba(63, 199, 197, 1) 0%, rgba(42, 123, 155, 1) 100%); /* #2A7B9B */
+}
+
+.dbm-color-turquoise {
+    color: #2A7B9B;
+}

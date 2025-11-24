@@ -1,0 +1,6 @@
+# config/openapi/schemas.yaml
+# This file is used to store OpenAPI schema definitions.
+# INFO: Teoretycznie nie potrzebujemy tej konfiguracji, ponieważ w aplikacji mamy już czysty i kompletny DTO z atrybutami.
+
+# omponents:
+#   schemas:

@@ -1,0 +1,65 @@
+# config/packages/nelmio_api_doc.yaml
+nelmio_api_doc:
+    documentation:
+        openapi: 3.0.0
+
+        info:
+            title: 'Shop API'
+            description: 'API for your store (Symfony + JWT + Refresh Tokens)'
+            version: '1.0.0'
+
+        # servers:
+            # - url: http://localhost:8080
+
+        components:
+            securitySchemes:
+                Bearer:
+                    type: http
+                    scheme: bearer
+                    bearerFormat: JWT
+
+        security:
+            - Bearer: []
+
+    models:
+        names:
+            # Tables
+            - { alias: User, type: App\Entity\User }
+            - { alias: Product, type: App\Entity\Product }
+            - { alias: Order, type: App\Entity\Order }
+            - { alias: OrderItem, type: App\Entity\OrderItem }
+            - { alias: Cart, type: App\Entity\Cart }
+            - { alias: CartItem, type: App\Entity\CartItem }
+            # Requests
+            - { alias: LoginRequest, type: App\Dto\Auth\LoginRequest }
+            - { alias: RegisterRequest, type: App\Dto\Auth\RegisterRequest }
+            - { alias: LogoutRequest, type: App\Dto\Auth\LogoutRequest }
+            - { alias: RefreshTokenRequest, type: App\Dto\Auth\RefreshTokenRequest }
+            - { alias: CartAddRequest, type: App\Dto\Cart\CartAddRequest }
+            - { alias: OrderUpdateRequest, type: App\Dto\Orders\OrderUpdateRequest }
+            - { alias: ProductPatchRequest, type: App\Dto\Products\ProductPatchRequest }
+            - { alias: ProductCreateRequest, type: App\Dto\Products\ProductCreateRequest }
+            - { alias: PaymentWebhookRequest, type: App\Dto\Payments\PaymentWebhookRequest }
+            # Responses
+            - { alias: LoginResponse, type: App\Dto\Auth\LoginResponse }
+            - { alias: RegisterResponse, type: App\Dto\Auth\RegisterResponse }
+            - { alias: LogoutResponse, type: App\Dto\Auth\LogoutResponse }
+            - { alias: MeResponse, type: App\Dto\Auth\MeResponse }
+            - { alias: LogoutAllResponse, type: App\Dto\Auth\LogoutAllResponse }
+            - { alias: RefreshTokenResponse, type: App\Dto\Auth\RefreshTokenResponse }
+            - { alias: CartAddResponse, type: App\Dto\Cart\CartAddResponse }
+            - { alias: CartRemoveResponse, type: App\Dto\Cart\CartRemoveResponse }
+            - { alias: OrderResponse, type: App\Dto\Orders\OrderResponse }
+            - { alias: OrderCreateResponse, type: App\Dto\Orders\OrderCreateResponse }
+            - { alias: OrderItemResponse, type: App\Dto\Orders\OrderItemResponse }
+            - { alias: OrderListResponse, type: App\Dto\Orders\OrderListResponse }
+            - { alias: ProductResponse, type: App\Dto\Products\ProductResponse }
+            - { alias: ProductCreateResponse, type: App\Dto\Products\ProductCreateResponse }
+            - { alias: ProductListResponse, type: App\Dto\Products\ProductListResponse }
+            - { alias: ProductShowResponse, type: App\Dto\Products\ProductShowResponse }
+            - { alias: ProductSingleResponse, type: App\Dto\Products\ProductSingleResponse }
+            - { alias: PaymentWebhookResponse, type: App\Dto\Payments\PaymentWebhookResponse }
+
+    areas: # to filter documented areas
+        path_patterns:
+            - ^/api(?!/doc$) # Accepts routes under /api except /api/doc

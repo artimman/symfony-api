@@ -1,0 +1,6 @@
+# config/packages/gesdinet_jwt_refresh_token.yaml
+gesdinet_jwt_refresh_token:
+    refresh_token_class: Gesdinet\JWTRefreshTokenBundle\Entity\RefreshToken # App\Entity\RefreshToken
+    ttl: '%jwt_refresh_ttl%' # in services.yaml -> parameters
+    user_provider: app_user_provider # dopasuj provider
+    firewall: api

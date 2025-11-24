@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Shop - {{ controller_name }}!{% endblock %}
+
+{% block stylesheets %}<!-- Page Stylesheats -->{% endblock %}
+
+{% block body %}<!-- Main body -->
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h1 class="h3 mb-3 fw-bold dbm-color-turquoise">Shop - API &amp; Dashboard</h1>
+                            <div class="text-muted">
+                                <p class="m-0">Witamy w Twojej aplikacji backendowej.</p>
+                                <p class="m-0">Poniżej znajdziesz najważniejsze linki i narzędzia pomocne podczas developmentu.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <strong>Przydatne linki</strong>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <strong>📘 API Documentation:</strong>
+                                    <a href="./api/doc" class="ms-2">/api/doc</a>
+                                    <p class="text-muted small mt-1 mb-0">Interaktywna dokumentacja REST API w formacie OpenAPI/Swagger. Możesz wykonywać zapytania bezpośrednio z przeglądarki. W endpointach wymagających autoryzacji użyj Bearer Tokena wygenerowanego po zalogowaniu.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>🧪 Test Order Endpoint:</strong>
+                                    <span class="text-primary me-2">/api/orders/test</span>-><small class="ms-2">php bin/console messenger:consume async -vv</small>
+                                    <p class="text-muted small mt-1 mb-0">Testowe wywołanie tworzenia zamówienia. Do użycia w Postmanie lub Swagger. <b>Przed wywołaniem uruchom Workera (Messenger) oraz RabbitMQ</b>, ponieważ endpoint wysyła event do kolejki oraz wiadmość e-mail na skrzynkę.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>🐰 RabbitMQ:</strong>
+                                    <a href="http://localhost:15672/" class="link-dark ms-2">localhost:15672</a><small class="ms-2">Username: guest; Password: guest</small>
+                                    <p class="text-muted small mt-1 mb-0">Broker wiadomości, ułatwia komunikację między systemami. Pozwala na asynchroniczne przesyłanie danych, gdzie aplikacje (wydawcy) wysyłają wiadomości do kolejki, a inne aplikacje (konsumenci) odbierają i przetwarzają je we własnym tempie.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>📨 MailHog (SMTP/Emails):</strong>
+                                    <a href="http://localhost:8025" class="link-dark ms-2">localhost:8025</a>
+                                    <p class="text-muted small mt-1 mb-0">Podgląd wszystkich wysłanych wiadomości e-mail. System przechwytuje wiadomości wysyłane przez Symfony i wyświetla je w skrzynce. Nie wymaga konfiguracji prawdziwego serwera pocztowego.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>API Platform:</strong>
+                                    <span class="text-muted small">Opcjonalne, jeśli planujesz duże API bazujące na PHP i frameworku Symfony.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+{% endblock %}

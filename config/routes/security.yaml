@@ -1,0 +1,8 @@
+# config/routes/security.yaml
+_security_logout:
+    resource: security.route_loader.logout
+    type: service
+
+# ADDED DbM
+login_check:
+    path: /api/login # wymuszenie trasy
