@@ -1,4 +1,4 @@
-# Symfony API - Docker Environment
+# Symfony Store API
 
 This project contains a complete Symfony 7+ backend running in Docker with:
 
